@@ -1,7 +1,7 @@
 # Lab 12: Higher Order Functions
 
 ## Starter Repo
-https://github.com/cwillpinto/cs379-lab12-higher-order-functions
+https://github.com/CS-USI/cs379-2026fa-lab12-higher-order-functions
 
 Make your own copy before editing. Do not push your completed work to this
 instructor starter repository. Submit the items below through Blackboard.
