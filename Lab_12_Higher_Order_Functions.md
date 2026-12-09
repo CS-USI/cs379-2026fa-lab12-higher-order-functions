@@ -16,7 +16,7 @@ A sensor-reporting service receives readings such as `[0, None, 20, -50, 100, 20
 2. **Unrolling `reduce`:**
    Manually trace `functools.reduce(f, [1, 2, 3, 4], init)` by hand-expanding it into nested calls (no code, just the expansion): `f(f(f(f(init, 1), 2), 3), 4)`. Using `f = lambda acc, x: acc + x` and `init = 0`, show every intermediate accumulator value. Then do the same trace for `f = lambda acc, x: acc * x` and `init = 1`.
 3. **Why This Lab Uses Recursion:**
-   A typical `for` loop with a running total rebinds the accumulator on every iteration. Explain why that approach violates this lab's `ast.Assign` rule and how a recursive call can carry the next accumulator as an argument. Then explain why, in standard CPython, converting a recursive accumulator into "tail-recursive" form does **not** save you from stack growth the way it would in a language with guaranteed tail-call optimization — what does Python actually do with each recursive call?
+   A typical `for` loop with a running total rebinds the accumulator on every iteration. Explain why that approach violates this lab's `ast.Assign` rule and how a recursive call can carry the next accumulator as an argument. Then explain why, in standard CPython, converting a recursive accumulator into "tail-recursive" form does **not** save you from stack growth the way it would in a language with guaranteed tail-call optimization - what does Python actually do with each recursive call?
 
 ---
 
@@ -24,10 +24,10 @@ A sensor-reporting service receives readings such as `[0, None, 20, -50, 100, 20
 **Instructions:** Complete `my_map`, `my_filter`, `my_reduce`, and `process_pipeline` in the provided `hof_pipeline.py`.
 
 **Requirements:**
-1. `my_map(func, seq)`, `my_filter(pred, seq)`, and `my_reduce(func, seq, initial)` must be implemented from scratch using **pure recursion** — you may not call Python's built-in `map`, `filter`, or `functools.reduce` inside them (the point is to prove you understand the mechanism they wrap).
-2. **The Purity Clause:** the verification script parses your submitted `hof_pipeline.py` with Python's `ast` module and scans for any `ast.Assign` node (a plain `x = ...` statement) anywhere in the file, including inside your functions. If one is found, the script halts immediately and reports a failure **before running a single test** — an assignment statement is an automatic 0 on Part B, no partial credit, exactly like a missing base case is an automatic 0 on a recursive method. Function parameters, `return` statements, `lambda`, comprehensions, and walrus-free conditional expressions (`a if cond else b`) are all fine; a top-level `def` and `return` are not "assignment."
+1. `my_map(func, seq)`, `my_filter(pred, seq)`, and `my_reduce(func, seq, initial)` must be implemented from scratch using **pure recursion** - you may not call Python's built-in `map`, `filter`, or `functools.reduce` inside them (the point is to prove you understand the mechanism they wrap).
+2. **The Purity Clause:** the verification script parses your submitted `hof_pipeline.py` with Python's `ast` module and scans for any `ast.Assign` node (a plain `x = ...` statement) anywhere in the file, including inside your functions. If one is found, the script halts immediately and reports a failure **before running a single test** - an assignment statement is an automatic 0 on Part B, no partial credit, exactly like a missing base case is an automatic 0 on a recursive method. Function parameters, `return` statements, `lambda`, comprehensions, and walrus-free conditional expressions (`a if cond else b`) are all fine; a top-level `def` and `return` are not "assignment."
 3. **Base Case Required:** each of `my_map`, `my_filter`, and `my_reduce` must correctly handle the empty-sequence case as its recursive base case.
-4. `process_pipeline(readings)` must compose your three functions — in order, filter out invalid readings (e.g., `None` or out-of-range values), map the valid ones into a converted unit, and reduce the result into a single summary value (e.g., an average) — using **function composition**, not a hand-rolled loop.
+4. `process_pipeline(readings)` must compose your three functions - in order, filter out invalid readings (e.g., `None` or out-of-range values), map the valid ones into a converted unit, and reduce the result into a single summary value (e.g., an average) - using **function composition**, not a hand-rolled loop.
 5. **Verification:** Run the script using `python test_hof.py`. If your file passes the Purity Clause scan and every pipeline stage produces the correct output on the provided test data, you will see the "Success Token," confirming your implementation is correct.
 
 ---
@@ -35,5 +35,5 @@ A sensor-reporting service receives readings such as `[0, None, 20, -50, 100, 20
 ### 🚀 Submission
 1. `Lab12_Theory.pdf` (or `.md`)
 2. `hof_pipeline.py` (your completed code)
-3. `Project_Extension_Proposal.md` — **also due this week**, alongside Lab 12 (see `Extension/Project_Extension_Proposal.md`).
+3. `Project_Extension_Proposal.md` - **also due this week**, alongside Lab 12 (see `Extension/Project_Extension_Proposal.md`).
 4. The **Success Token** generated by `python test_hof.py`.

@@ -1,10 +1,8 @@
-"""
-Lab 12: Higher Order Functions -- verification suite.
-
-Run: python test_hof.py
-Prints the Success Token only if every check below passes -- and the
-Purity Clause scan runs FIRST, before any test, per the assignment.
-"""
+# Lab 12: Higher Order Functions - verification suite.
+#
+# Run: python test_hof.py
+# Prints the Success Token only if every check below passes - and the
+# Purity Clause scan runs FIRST, before any test, per the assignment.
 
 import ast
 import base64
@@ -15,22 +13,22 @@ ASSIGNMENT_ID = "LAB12"
 SOURCE_FILE = "hof_pipeline.py"
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS379-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS379|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -41,21 +39,21 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def purity_clause_scan() -> int:
-    """Return the count of ast.Assign nodes found anywhere in the source file."""
+def purity_clause_scan():
+    # Return the count of ast.Assign nodes found anywhere in the source file.
     with open(SOURCE_FILE, encoding="utf-8") as f:
         tree = ast.parse(f.read(), filename=SOURCE_FILE)
     return sum(1 for node in ast.walk(tree) if isinstance(node, ast.Assign))
 
 
-def main() -> int:
+def main():
     print("Running the Purity Clause scan (before any test)...\n")
     assign_count = purity_clause_scan()
     if assign_count > 0:
@@ -66,7 +64,7 @@ def main() -> int:
 
     from hof_pipeline import my_filter, my_map, my_reduce, process_pipeline
 
-    failures: list = []
+    failures = []
 
     print("\nTesting my_map, my_filter, my_reduce base cases...\n")
     check("my_map on empty sequence returns []", my_map(lambda x: x * 2, []) == [], failures)
